@@ -1785,8 +1785,17 @@ function showAnswer() {
    熟悉程度
 ================================================== */
 
+/* ==================================================
+   熟悉程度＋複習系統
+================================================== */
+
 function rateWord(level) {
 
+  const word = words[currentIndex];
+
+  /* -------------------------
+     計算 XP
+  ------------------------- */
 
   if(level === "again") {
 
@@ -1794,13 +1803,11 @@ function rateWord(level) {
 
   }
 
-
   if(level === "hard") {
 
     xpEarned += 5;
 
   }
-
 
   if(level === "good") {
 
@@ -1808,13 +1815,118 @@ function rateWord(level) {
 
   }
 
-
   if(level === "easy") {
 
     xpEarned += 15;
 
   }
 
+
+  /* -------------------------
+     建立學習紀錄
+  ------------------------- */
+
+  let learnedWords =
+    JSON.parse(
+      localStorage.getItem("learnedWords")
+    ) || {};
+
+
+  /* -------------------------
+     設定複習間隔
+  ------------------------- */
+
+  let reviewDays = 1;
+
+
+  if(level === "again") {
+
+    reviewDays = 1;
+
+  }
+
+  if(level === "hard") {
+
+    reviewDays = 2;
+
+  }
+
+  if(level === "good") {
+
+    reviewDays = 4;
+
+  }
+
+  if(level === "easy") {
+
+    reviewDays = 7;
+
+  }
+
+
+  /* -------------------------
+     計算下次複習日期
+  ------------------------- */
+
+  const nextReview =
+    new Date();
+
+
+  nextReview.setDate(
+    nextReview.getDate() + reviewDays
+  );
+
+
+  const nextReviewDate =
+    nextReview
+      .toISOString()
+      .split("T")[0];
+
+
+  /* -------------------------
+     儲存這個單字
+  ------------------------- */
+
+  if(!learnedWords[word.word]) {
+
+    learnedWords[word.word] = {
+
+      word: word.word,
+
+      level: level,
+
+      reviewCount: 1,
+
+      nextReview: nextReviewDate
+
+    };
+
+  } else {
+
+    learnedWords[word.word].level =
+      level;
+
+    learnedWords[word.word].reviewCount++;
+
+    learnedWords[word.word].nextReview =
+      nextReviewDate;
+
+  }
+
+
+  /* -------------------------
+     儲存到手機
+  ------------------------- */
+
+  localStorage.setItem(
+    "learnedWords",
+    JSON.stringify(learnedWords)
+  );
+
+
+  /* -------------------------
+     下一個單字
+  ------------------------- */
 
   currentIndex++;
 
@@ -1831,103 +1943,6 @@ function rateWord(level) {
 
 }
 
-
-/* ==================================================
-   完成
-================================================== */
-
-function showComplete() {
-
-  document
-    .getElementById("learningPage")
-    .classList.add("hidden");
-
-
-  document
-    .getElementById("completePage")
-    .classList.remove("hidden");
-
-
-  document.getElementById("finalXP")
-    .textContent =
-      `+${xpEarned} XP`;
-
-
-  document.getElementById("completedWords")
-    .textContent =
-      `${words.length} / ${words.length}`;
-
-
-  window.scrollTo(0,0);
-
-}
-
-
-/* ==================================================
-   回首頁
-================================================== */
-
-function goHome() {
-
-  document
-    .getElementById("learningPage")
-    .classList.add("hidden");
-
-
-  document
-    .getElementById("completePage")
-    .classList.add("hidden");
-
-
-  document
-    .getElementById("homePage")
-    .classList.remove("hidden");
-
-
-  window.scrollTo(0,0);
-
-}
-
-
-/* ==================================================
-   英文發音
-================================================== */
-
-function speakWord() {
-
-  const word =
-    words[currentIndex].word;
-
-
-  if(!("speechSynthesis" in window)) {
-
-    alert(
-      "你的瀏覽器目前不支援英文發音功能。"
-    );
-
-    return;
-  }
-
-
-  window.speechSynthesis.cancel();
-
-
-  const utterance =
-    new SpeechSynthesisUtterance(word);
-
-
-  utterance.lang = "en-US";
-
-  utterance.rate = 0.85;
-
-  utterance.pitch = 1;
-
-
-  window.speechSynthesis.speak(
-    utterance
-  );
-
-}
 
 </script>
 
