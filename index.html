@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My English Quest</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #101322;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "Noto Sans TC", sans-serif;
+    }
+
+    .app {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: auto;
+      padding: 24px 18px 90px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .greeting {
+      color: #9298b3;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .card {
+      background: #191d30;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid #292e47;
+    }
+
+    .streak {
+      text-align: center;
+    }
+
+    .streak-icon {
+      font-size: 42px;
+    }
+
+    .streak-number {
+      font-size: 30px;
+      font-weight: 800;
+      margin-top: 5px;
+    }
+
+    .streak-label {
+      color: #9298b3;
+      font-size: 13px;
+    }
+
+    .level-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .level {
+      font-weight: 700;
+    }
+
+    .xp {
+      color: #b5a8ff;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: #30354f;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 82%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        #7c5cff,
+        #a78bfa
+      );
+      border-radius: 20px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      color: #9298b3;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .quest-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .quest-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #292e47;
+    }
+
+    .quest-item:last-child {
+      border-bottom: none;
+    }
+
+    .quest-name {
+      color: #dfe2f0;
+    }
+
+    .quest-count {
+      font-weight: 700;
+    }
+
+    .start-button {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 17px;
+      font-weight: 800;
+      color: white;
+      background: linear-gradient(
+        135deg,
+        #7c5cff,
+        #5b45d6
+      );
+      box-shadow: 0 8px 25px rgba(124, 92, 255, 0.25);
+      cursor: pointer;
+    }
+
+    .start-button:active {
+      transform: scale(0.98);
+    }
+
+    .reward {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+    }
+
+    .reward-number {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .reward-label {
+      color: #9298b3;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(16, 19, 34, 0.95);
+      border-top: 1px solid #292e47;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-item {
+      text-align: center;
+      color: #9298b3;
+      font-size: 12px;
+    }
+
+    .nav-item.active {
+      color: #a78bfa;
+    }
+
+    .nav-icon {
+      font-size: 21px;
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="app">
+
+    <header class="header">
+      <div>
+        <div class="logo">🎮 My English Quest</div>
+        <div class="greeting">準備好今天的冒險了嗎？</div>
+      </div>
+      <div>⚙️</div>
+    </header>
+
+    <section class="card streak">
+      <div class="streak-icon">🔥</div>
+      <div class="streak-number">8 DAYS</div>
+      <div class="streak-label">連續學習</div>
+    </section>
+
+    <section class="card">
+
+      <div class="level-row">
+        <div class="level">Lv. 12</div>
+        <div class="xp">⭐ 2,840 XP</div>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar"></div>
+      </div>
+
+    </section>
+
+    <section class="card">
+
+      <div class="section-title">
+        TODAY'S QUEST
+      </div>
+
+      <div class="quest-title">
+        ⚔️ 今日冒險
+      </div>
+
+      <div class="quest-item">
+        <div class="quest-name">📚 新單字</div>
+        <div class="quest-count">0 / 30</div>
+      </div>
+
+      <div class="quest-item">
+        <div class="quest-name">🧠 待複習</div>
+        <div class="quest-count">18</div>
+      </div>
+
+      <div class="quest-item">
+        <div class="quest-name">🎯 今日挑戰</div>
+        <div class="quest-count">0 / 5</div>
+      </div>
+
+    </section>
+
+    <button class="start-button">
+      ⚔️ 開始今日冒險
+    </button>
+
+    <section class="card" style="margin-top: 16px;">
+
+      <div class="section-title">
+        TODAY'S REWARD
+      </div>
+
+      <div class="reward">
+
+        <div>
+          <div class="reward-number">⭐ +300</div>
+          <div class="reward-label">XP</div>
+        </div>
+
+        <div>
+          <div class="reward-number">🪙 +50</div>
+          <div class="reward-label">Coins</div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+
+    <div class="nav-item active">
+      <div class="nav-icon">🏠</div>
+      首頁
+    </div>
+
+    <div class="nav-item">
+      <div class="nav-icon">📚</div>
+      單字
+    </div>
+
+    <div class="nav-item">
+      <div class="nav-icon">📊</div>
+      統計
+    </div>
+
+  </nav>
+
+</body>
+</html>
