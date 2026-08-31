@@ -1,1486 +1,1935 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <title>My English Quest</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      background: #ffffff;
-      color: #222222;
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        "Noto Sans TC",
-        "Microsoft JhengHei",
-        sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      margin: 0 auto;
-      padding: 22px 18px 100px;
-    }
-
-    /* =========================
-       共用
-    ========================= */
-
-    .card {
-      background: #ffffff;
-      border: 1px solid #eeeeee;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .red {
-      color: #e53935;
-    }
-
-    /* =========================
-       首頁
-    ========================= */
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .logo {
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .greeting {
-      margin-top: 5px;
-      color: #888888;
-      font-size: 13px;
-    }
-
-    .settings {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      border: 1px solid #eeeeee;
-      font-size: 18px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-    }
-
-    .streak {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .streak-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff1ed;
-      font-size: 31px;
-    }
-
-    .streak-number {
-      font-size: 24px;
-      font-weight: 800;
-      color: #e53935;
-    }
-
-    .streak-label {
-      margin-top: 5px;
-      color: #888888;
-      font-size: 12px;
-    }
-
-    .level-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .level {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .xp {
-      color: #e53935;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .progress {
-      width: 100%;
-      height: 9px;
-      background: #eeeeee;
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      width: 82%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        #ff4b3e,
-        #e53935
-      );
-      border-radius: 20px;
-    }
-
-    .progress-text {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 7px;
-      color: #999999;
-      font-size: 11px;
-    }
-
-    .section-title {
-      margin-bottom: 5px;
-      color: #999999;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-    }
-
-    .quest-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .quest-title {
-      font-size: 21px;
-      font-weight: 800;
-    }
-
-    .quest-status {
-      padding: 5px 9px;
-      border-radius: 8px;
-      color: #e53935;
-      background: #fff1ed;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .quest-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 0;
-      border-bottom: 1px solid #eeeeee;
-    }
-
-    .quest-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .quest-icon {
-      font-size: 18px;
-    }
-
-    .quest-name {
-      color: #444444;
-      font-size: 14px;
-    }
-
-    .quest-count {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .quest-action {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 13px;
-    }
-
-    .start-button {
-      border: none;
-      border-radius: 11px;
-      padding: 10px 15px;
-      color: #ffffff;
-      background: linear-gradient(
-        135deg,
-        #ff4b3e,
-        #e53935
-      );
-      font-size: 13px;
-      font-weight: 800;
-      box-shadow: 0 5px 15px rgba(229, 57, 53, 0.22);
-    }
-
-    .start-button:active {
-      transform: scale(0.97);
-    }
-
-    .quick-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .quick-content {
-      flex: 1;
-    }
-
-    .quick-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .quick-description {
-      margin-top: 4px;
-      color: #888888;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .quick-button {
-      flex-shrink: 0;
-      border: 1px solid #ffd1cc;
-      border-radius: 11px;
-      padding: 9px 12px;
-      color: #e53935;
-      background: #fff5f3;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .reward {
-      display: flex;
-      gap: 12px;
-    }
-
-    .reward-item {
-      flex: 1;
-      padding: 13px;
-      border-radius: 13px;
-      background: #fafafa;
-      border: 1px solid #eeeeee;
-      text-align: center;
-    }
-
-    .reward-number {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .reward-label {
-      margin-top: 4px;
-      color: #999999;
-      font-size: 11px;
-    }
-
-    /* =========================
-       單字學習頁
-    ========================= */
-
-    .learning-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .back-button {
-      width: 40px;
-      height: 40px;
-      border: 1px solid #eeeeee;
-      border-radius: 12px;
-      background: #ffffff;
-      font-size: 18px;
-    }
-
-    .learning-progress {
-      flex: 1;
-    }
-
-    .learning-progress-top {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 7px;
-      font-size: 12px;
-      color: #888888;
-    }
-
-    .learning-progress-bar {
-      height: 8px;
-      background: #eeeeee;
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .learning-progress-fill {
-      height: 100%;
-      background: #e53935;
-      border-radius: 20px;
-      width: 10%;
-      transition: width 0.3s ease;
-    }
-
-    .word-card {
-      text-align: center;
-      padding: 34px 20px;
-    }
-
-    .word-tag {
-      display: inline-block;
-      padding: 5px 9px;
-      border-radius: 8px;
-      color: #e53935;
-      background: #fff1ed;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
-
-    .word {
-      font-size: 40px;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .phonetic {
-      margin-top: 8px;
-      color: #777777;
-      font-size: 16px;
-    }
-
-    .sound-button {
-      width: 48px;
-      height: 48px;
-      margin-top: 16px;
-      border: none;
-      border-radius: 50%;
-      background: #fff1ed;
-      color: #e53935;
-      font-size: 20px;
-    }
-
-    .hint {
-      margin-top: 25px;
-      color: #999999;
-      font-size: 13px;
-    }
-
-    .answer-card {
-      margin-top: 14px;
-      padding: 20px;
-    }
-
-    .meaning {
-      font-size: 22px;
-      font-weight: 800;
-      color: #222222;
-      margin-bottom: 15px;
-    }
-
-    .part-of-speech {
-      display: inline-block;
-      margin-bottom: 16px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: #f5f5f5;
-      color: #666666;
-      font-size: 12px;
-    }
-
-    .info-title {
-      margin-top: 16px;
-      margin-bottom: 7px;
-      color: #999999;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-    }
-
-    .example {
-      color: #333333;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    .translation {
-      margin-top: 4px;
-      color: #777777;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .word-relations {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .relation {
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: #f7f7f7;
-      color: #555555;
-      font-size: 12px;
-    }
-
-    .answer-button {
-      width: 100%;
-      margin-top: 18px;
-      border: none;
-      border-radius: 13px;
-      padding: 15px;
-      background: #e53935;
-      color: white;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    /* =========================
-       熟悉度
-    ========================= */
-
-    .rating-title {
-      margin-top: 20px;
-      margin-bottom: 12px;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .rating-buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-
-    .rating-button {
-      padding: 13px 8px;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 1px solid #eeeeee;
-      text-align: left;
-      font-size: 12px;
-      color: #444444;
-    }
-
-    .rating-button strong {
-      display: block;
-      margin-bottom: 3px;
-      font-size: 14px;
-    }
-
-    .rating-button:hover {
-      border-color: #e53935;
-      background: #fff8f7;
-    }
-
-    /* =========================
-       完成頁
-    ========================= */
-
-    .complete {
-      text-align: center;
-      padding-top: 55px;
-    }
-
-    .victory-icon {
-      font-size: 70px;
-      margin-bottom: 15px;
-    }
-
-    .victory-title {
-      font-size: 30px;
-      font-weight: 900;
-      color: #e53935;
-    }
-
-    .victory-subtitle {
-      margin-top: 7px;
-      color: #888888;
-    }
-
-    .result-card {
-      margin-top: 25px;
-      text-align: left;
-    }
-
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 14px 0;
-      border-bottom: 1px solid #eeeeee;
-    }
-
-    .result-row:last-child {
-      border-bottom: none;
-    }
-
-    .home-button {
-      width: 100%;
-      margin-top: 15px;
-      padding: 15px;
-      border: none;
-      border-radius: 13px;
-      background: #e53935;
-      color: white;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    /* =========================
-       Bottom Navigation
-    ========================= */
-
-    .bottom-nav {
-      position: fixed;
-      z-index: 10;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 10px 12px;
-      background: rgba(255, 255, 255, 0.97);
-      border-top: 1px solid #eeeeee;
-      backdrop-filter: blur(14px);
-    }
-
-    .nav-item {
-      min-width: 70px;
-      color: #999999;
-      text-align: center;
-      font-size: 11px;
-    }
-
-    .nav-item.active {
-      color: #e53935;
-    }
-
-    .nav-icon {
-      margin-bottom: 3px;
-      font-size: 20px;
-    }
-
-    @media (min-width: 600px) {
-      .app {
-        padding-top: 35px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>My English Quest</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #222222;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Noto Sans TC",
+    "Microsoft JhengHei",
+    sans-serif;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 22px 18px 100px;
+}
+
+/* =========================
+   共用卡片
+========================= */
+
+.card {
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* =========================
+   首頁
+========================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.greeting {
+  margin-top: 5px;
+  color: #888888;
+  font-size: 13px;
+}
+
+.settings {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  border: 1px solid #eeeeee;
+}
+
+.streak {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.streak-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff1ed;
+  font-size: 30px;
+}
+
+.streak-number {
+  font-size: 24px;
+  font-weight: 800;
+  color: #e53935;
+}
+
+.streak-label {
+  margin-top: 5px;
+  color: #888888;
+  font-size: 12px;
+}
+
+.level-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.level {
+  font-weight: 800;
+}
+
+.xp {
+  color: #e53935;
+  font-weight: 700;
+}
+
+.progress {
+  width: 100%;
+  height: 9px;
+  background: #eeeeee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 82%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #ff4b3e,
+    #e53935
+  );
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: #999999;
+  font-size: 11px;
+}
+
+.section-title {
+  margin-bottom: 5px;
+  color: #999999;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.quest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.quest-title {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.quest-status {
+  padding: 5px 9px;
+  border-radius: 8px;
+  color: #e53935;
+  background: #fff1ed;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.quest-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.quest-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quest-icon {
+  font-size: 18px;
+}
+
+.quest-name {
+  color: #444444;
+  font-size: 14px;
+}
+
+.quest-count {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.quest-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 13px;
+}
+
+.start-button {
+  border: none;
+  border-radius: 11px;
+  padding: 10px 15px;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #ff4b3e,
+    #e53935
+  );
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(229,57,53,0.22);
+}
+
+.start-button:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+   快速模式
+========================= */
+
+.quick-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.quick-content {
+  flex: 1;
+}
+
+.quick-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.quick-description {
+  margin-top: 4px;
+  color: #888888;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.quick-button {
+  border: 1px solid #ffd1cc;
+  border-radius: 11px;
+  padding: 9px 12px;
+  color: #e53935;
+  background: #fff5f3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================
+   Reward
+========================= */
+
+.reward {
+  display: flex;
+  gap: 12px;
+}
+
+.reward-item {
+  flex: 1;
+  padding: 13px;
+  border-radius: 13px;
+  background: #fafafa;
+  border: 1px solid #eeeeee;
+  text-align: center;
+}
+
+.reward-number {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.reward-label {
+  margin-top: 4px;
+  color: #999999;
+  font-size: 11px;
+}
+
+/* =========================
+   學習頁
+========================= */
+
+.learning-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.back-button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: white;
+  font-size: 18px;
+}
+
+.learning-progress {
+  flex: 1;
+}
+
+.learning-progress-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: #888888;
+  font-size: 12px;
+}
+
+.learning-progress-bar {
+  height: 8px;
+  background: #eeeeee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.learning-progress-fill {
+  width: 3.33%;
+  height: 100%;
+  background: #e53935;
+  transition: width 0.3s;
+}
+
+/* =========================
+   單字卡
+========================= */
+
+.word-card {
+  text-align: center;
+  padding: 34px 20px;
+}
+
+.word-tag {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 8px;
+  color: #e53935;
+  background: #fff1ed;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.word {
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.phonetic {
+  margin-top: 8px;
+  color: #777777;
+  font-size: 16px;
+}
+
+.sound-button {
+  width: 48px;
+  height: 48px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 50%;
+  background: #fff1ed;
+  color: #e53935;
+  font-size: 20px;
+}
+
+.hint {
+  margin-top: 25px;
+  color: #999999;
+  font-size: 13px;
+}
+
+/* =========================
+   答案
+========================= */
+
+.answer-card {
+  margin-top: 14px;
+}
+
+.part-of-speech {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f5f5f5;
+  color: #666666;
+  font-size: 12px;
+}
+
+.meaning {
+  margin-bottom: 15px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.info-title {
+  margin-top: 17px;
+  margin-bottom: 7px;
+  color: #999999;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.example {
+  color: #333333;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.translation {
+  margin-top: 5px;
+  color: #777777;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.word-relations {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.relation {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f7f7f7;
+  color: #555555;
+  font-size: 12px;
+}
+
+.answer-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  border: none;
+  border-radius: 13px;
+  background: #e53935;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* =========================
+   熟悉程度
+========================= */
+
+.rating-title {
+  margin-top: 20px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.rating-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.rating-button {
+  padding: 13px 9px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #eeeeee;
+  text-align: left;
+  color: #444444;
+  font-size: 12px;
+}
+
+.rating-button strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.rating-button:hover {
+  border-color: #e53935;
+  background: #fff8f7;
+}
+
+/* =========================
+   完成頁
+========================= */
+
+.complete {
+  text-align: center;
+  padding-top: 55px;
+}
+
+.victory-icon {
+  font-size: 70px;
+}
+
+.victory-title {
+  margin-top: 10px;
+  font-size: 30px;
+  font-weight: 900;
+  color: #e53935;
+}
+
+.victory-subtitle {
+  margin-top: 7px;
+  color: #888888;
+}
+
+.result-card {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.home-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  border: none;
+  border-radius: 13px;
+  background: #e53935;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* =========================
+   Bottom Navigation
+========================= */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 10;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 10px 12px;
+  background: rgba(255,255,255,0.97);
+  border-top: 1px solid #eeeeee;
+  backdrop-filter: blur(14px);
+}
+
+.nav-item {
+  min-width: 70px;
+  color: #999999;
+  text-align: center;
+  font-size: 11px;
+}
+
+.nav-item.active {
+  color: #e53935;
+}
+
+.nav-icon {
+  margin-bottom: 3px;
+  font-size: 20px;
+}
+
+</style>
 </head>
+
 
 <body>
 
-  <!-- =========================
-       首頁
-  ========================= -->
 
-  <div id="homePage">
+<!-- =========================
+     首頁
+========================= -->
 
-    <main class="app">
+<div id="homePage">
 
-      <header class="header">
+<main class="app">
 
-        <div>
-          <div class="logo">
-            🎮 My English Quest
-          </div>
+<header class="header">
 
-          <div class="greeting">
-            準備好今天的冒險了嗎？
-          </div>
-        </div>
+<div>
 
-        <div class="settings">
-          ⚙️
-        </div>
+<div class="logo">
+🎮 My English Quest
+</div>
 
-      </header>
+<div class="greeting">
+準備好今天的冒險了嗎？
+</div>
 
+</div>
 
-      <section class="card streak">
+<div class="settings">
+⚙️
+</div>
 
-        <div class="streak-icon">
-          🔥
-        </div>
+</header>
 
-        <div>
-          <div class="streak-number">
-            8 DAYS
-          </div>
 
-          <div class="streak-label">
-            連續學習 · 繼續保持！
-          </div>
-        </div>
+<section class="card streak">
 
-      </section>
+<div class="streak-icon">
+🔥
+</div>
 
+<div>
 
-      <section class="card">
+<div class="streak-number">
+8 DAYS
+</div>
 
-        <div class="level-row">
-          <div class="level">
-            Lv. 12
-          </div>
+<div class="streak-label">
+連續學習 · 繼續保持！
+</div>
 
-          <div class="xp">
-            ⭐ 2,840 XP
-          </div>
-        </div>
+</div>
 
-        <div class="progress">
-          <div class="progress-bar"></div>
-        </div>
+</section>
 
-        <div class="progress-text">
-          <span>距離 Lv.13</span>
-          <span>82%</span>
-        </div>
 
-      </section>
+<section class="card">
 
+<div class="level-row">
 
-      <section class="card">
+<div class="level">
+Lv. 12
+</div>
 
-        <div class="section-title">
-          TODAY'S QUEST
-        </div>
+<div class="xp">
+⭐ 2,840 XP
+</div>
 
-        <div class="quest-header">
+</div>
 
-          <div class="quest-title">
-            ⚔️ 今日冒險
-          </div>
+<div class="progress">
 
-          <div class="quest-status">
-            尚未開始
-          </div>
+<div class="progress-bar"></div>
 
-        </div>
+</div>
 
+<div class="progress-text">
 
-        <div class="quest-item">
+<span>
+距離 Lv.13
+</span>
 
-          <div class="quest-left">
-            <div class="quest-icon">📚</div>
-            <div class="quest-name">新單字</div>
-          </div>
+<span>
+82%
+</span>
 
-          <div class="quest-count">
-            0 / 10
-          </div>
+</div>
 
-        </div>
+</section>
 
 
-        <div class="quest-item">
+<section class="card">
 
-          <div class="quest-left">
-            <div class="quest-icon">🧠</div>
-            <div class="quest-name">待複習</div>
-          </div>
+<div class="section-title">
+TODAY'S QUEST
+</div>
 
-          <div class="quest-count">
-            0
-          </div>
+<div class="quest-header">
 
-        </div>
+<div class="quest-title">
+⚔️ 今日冒險
+</div>
 
+<div class="quest-status">
+尚未開始
+</div>
 
-        <div class="quest-item">
+</div>
 
-          <div class="quest-left">
-            <div class="quest-icon">🎯</div>
-            <div class="quest-name">今日挑戰</div>
-          </div>
 
-          <div class="quest-count">
-            0 / 5
-          </div>
+<div class="quest-item">
 
-        </div>
+<div class="quest-left">
 
+<div class="quest-icon">
+📚
+</div>
 
-        <div class="quest-action">
+<div class="quest-name">
+新單字
+</div>
 
-          <button
-            class="start-button"
-            onclick="startQuest()"
-          >
-            ⚔️ 開始冒險
-          </button>
+</div>
 
-        </div>
+<div class="quest-count">
+0 / 30
+</div>
 
-      </section>
+</div>
 
 
-      <section class="card quick-card">
+<div class="quest-item">
 
-        <div class="quick-content">
+<div class="quest-left">
 
-          <div class="quick-title">
-            ⚡ Quick Mode
-          </div>
+<div class="quest-icon">
+🧠
+</div>
 
-          <div class="quick-description">
-            只有幾分鐘？快速複習最需要加強的單字。
-          </div>
+<div class="quest-name">
+待複習
+</div>
 
-        </div>
+</div>
 
-        <button class="quick-button">
-          3 分鐘
-        </button>
+<div class="quest-count">
+0
+</div>
 
-      </section>
+</div>
 
 
-      <section class="card">
+<div class="quest-item">
 
-        <div class="section-title">
-          TODAY'S REWARD
-        </div>
+<div class="quest-left">
 
-        <div class="reward">
+<div class="quest-icon">
+🎯
+</div>
 
-          <div class="reward-item">
-            <div class="reward-number">
-              ⭐ +300
-            </div>
+<div class="quest-name">
+今日挑戰
+</div>
 
-            <div class="reward-label">
-              XP
-            </div>
-          </div>
+</div>
 
-          <div class="reward-item">
-            <div class="reward-number">
-              🪙 +50
-            </div>
+<div class="quest-count">
+0 / 5
+</div>
 
-            <div class="reward-label">
-              Coins
-            </div>
-          </div>
+</div>
 
-        </div>
 
-      </section>
+<div class="quest-action">
 
-    </main>
+<button
+class="start-button"
+onclick="startQuest()"
+>
+⚔️ 開始冒險
+</button>
 
+</div>
 
-    <nav class="bottom-nav">
+</section>
 
-      <div class="nav-item active">
-        <div class="nav-icon">🏠</div>
-        首頁
-      </div>
 
-      <div class="nav-item">
-        <div class="nav-icon">📚</div>
-        單字
-      </div>
+<section class="card quick-card">
 
-      <div class="nav-item">
-        <div class="nav-icon">📊</div>
-        統計
-      </div>
+<div class="quick-content">
 
-    </nav>
+<div class="quick-title">
+⚡ Quick Mode
+</div>
 
-  </div>
+<div class="quick-description">
+只有幾分鐘？快速複習最需要加強的單字。
+</div>
 
+</div>
 
-  <!-- =========================
-       學習頁
-  ========================= -->
+<button class="quick-button">
+3 分鐘
+</button>
 
-  <div id="learningPage" class="hidden">
+</section>
 
-    <main class="app">
 
-      <div class="learning-header">
+<section class="card">
 
-        <button
-          class="back-button"
-          onclick="goHome()"
-        >
-          ←
-        </button>
+<div class="section-title">
+TODAY'S REWARD
+</div>
 
-        <div class="learning-progress">
+<div class="reward">
 
-          <div class="learning-progress-top">
+<div class="reward-item">
 
-            <span>
-              今日冒險
-            </span>
+<div class="reward-number">
+⭐ +300
+</div>
 
-            <span id="progressText">
-              1 / 10
-            </span>
+<div class="reward-label">
+XP
+</div>
 
-          </div>
+</div>
 
-          <div class="learning-progress-bar">
 
-            <div
-              id="learningProgressFill"
-              class="learning-progress-fill"
-            ></div>
+<div class="reward-item">
 
-          </div>
+<div class="reward-number">
+🪙 +50
+</div>
 
-        </div>
+<div class="reward-label">
+Coins
+</div>
 
-      </div>
+</div>
 
+</div>
 
-      <section class="card word-card">
+</section>
 
-        <div class="word-tag">
-          🟣 TOEFL
-        </div>
+</main>
 
-        <div
-          id="word"
-          class="word"
-        >
-          mitigate
-        </div>
 
-        <div
-          id="phonetic"
-          class="phonetic"
-        >
-          /ˈmɪtɪɡeɪt/
-        </div>
+<nav class="bottom-nav">
 
-        <button
-          class="sound-button"
-          onclick="speakWord()"
-        >
-          🔊
-        </button>
+<div class="nav-item active">
 
-        <div
-          id="hint"
-          class="hint"
-        >
-          先想想這個單字的意思
-        </div>
+<div class="nav-icon">
+🏠
+</div>
 
-      </section>
+首頁
 
+</div>
 
-      <section
-        id="answerCard"
-        class="card answer-card hidden"
-      >
 
-        <div
-          id="partOfSpeech"
-          class="part-of-speech"
-        >
-          v. 動詞
-        </div>
+<div class="nav-item">
 
-        <div
-          id="meaning"
-          class="meaning"
-        >
-          緩和；減輕
-        </div>
+<div class="nav-icon">
+📚
+</div>
 
+單字
 
-        <div class="info-title">
-          📝 EXAMPLE
-        </div>
+</div>
 
-        <div
-          id="example"
-          class="example"
-        >
-          The new policy may help mitigate
-          the effects of climate change.
-        </div>
 
-        <div
-          id="translation"
-          class="translation"
-        >
-          新政策可能有助於減輕氣候變遷的影響。
-        </div>
+<div class="nav-item">
 
+<div class="nav-icon">
+📊
+</div>
 
-        <div class="info-title">
-          🔄 同義詞
-        </div>
+統計
 
-        <div
-          id="synonyms"
-          class="word-relations"
-        >
-          <span class="relation">alleviate</span>
-          <span class="relation">lessen</span>
-          <span class="relation">reduce</span>
-        </div>
+</div>
 
+</nav>
 
-        <div class="info-title">
-          ⚔️ 反義詞
-        </div>
+</div>
 
-        <div
-          id="antonyms"
-          class="word-relations"
-        >
-          <span class="relation">aggravate</span>
-          <span class="relation">worsen</span>
-        </div>
 
 
-        <div class="rating-title">
-          你對這個單字有多熟？
-        </div>
+<!-- =========================
+     學習頁
+========================= -->
 
+<div id="learningPage" class="hidden">
 
-        <div class="rating-buttons">
+<main class="app">
 
-          <button
-            class="rating-button"
-            onclick="rateWord('again')"
-          >
-            <strong>😵 完全不會</strong>
-            明天再練
-          </button>
 
+<div class="learning-header">
 
-          <button
-            class="rating-button"
-            onclick="rateWord('hard')"
-          >
-            <strong>😕 不太熟</strong>
-            容易忘記
-          </button>
+<button
+class="back-button"
+onclick="goHome()"
+>
+←
+</button>
 
 
-          <button
-            class="rating-button"
-            onclick="rateWord('good')"
-          >
-            <strong>🙂 記得</strong>
-            大概知道
-          </button>
+<div class="learning-progress">
 
+<div class="learning-progress-top">
 
-          <button
-            class="rating-button"
-            onclick="rateWord('easy')"
-          >
-            <strong>😎 很熟</strong>
-            可以直接想到
-          </button>
+<span>
+今日冒險
+</span>
 
-        </div>
+<span id="progressText">
+1 / 30
+</span>
 
-      </section>
+</div>
 
 
-      <button
-        id="showAnswerButton"
-        class="answer-button"
-        onclick="showAnswer()"
-      >
-        👁️ 顯示答案
-      </button>
+<div class="learning-progress-bar">
 
-    </main>
+<div
+id="learningProgressFill"
+class="learning-progress-fill"
+></div>
 
-  </div>
+</div>
 
+</div>
 
-  <!-- =========================
-       完成頁
-  ========================= -->
+</div>
 
-  <div id="completePage" class="hidden">
 
-    <main class="app complete">
 
-      <div class="victory-icon">
-        🏆
-      </div>
+<section class="card word-card">
 
-      <div class="victory-title">
-        QUEST COMPLETE!
-      </div>
+<div
+id="wordTag"
+class="word-tag"
+>
+🎓 TOEFL / Academic
+</div>
 
-      <div class="victory-subtitle">
-        今天的冒險完成了！
-      </div>
 
+<div
+id="word"
+class="word"
+>
+mitigate
+</div>
 
-      <section class="card result-card">
 
-        <div class="result-row">
-          <span>📚 完成單字</span>
-          <strong id="completedWords">10 / 10</strong>
-        </div>
+<div
+id="phonetic"
+class="phonetic"
+>
+/ˈmɪtɪɡeɪt/
+</div>
 
-        <div class="result-row">
-          <span>⭐ 獲得 XP</span>
-          <strong class="red">+100 XP</strong>
-        </div>
 
-        <div class="result-row">
-          <span>🔥 連續學習</span>
-          <strong>8 DAYS</strong>
-        </div>
+<button
+class="sound-button"
+onclick="speakWord()"
+>
+🔊
+</button>
 
-      </section>
 
+<div
+id="hint"
+class="hint"
+>
+先想想這個單字的意思
+</div>
 
-      <button
-        class="home-button"
-        onclick="goHome()"
-      >
-        🏠 回到首頁
-      </button>
+</section>
 
-    </main>
 
-  </div>
 
+<section
+id="answerCard"
+class="card answer-card hidden"
+>
 
-  <script>
 
-    /* =========================
-       測試單字資料
-    ========================= */
+<div
+id="partOfSpeech"
+class="part-of-speech"
+>
+v. 動詞
+</div>
 
-    const words = [
 
-      {
-        word: "mitigate",
-        phonetic: "/ˈmɪtɪɡeɪt/",
-        meaning: "緩和；減輕",
-        partOfSpeech: "v. 動詞",
-        example:
-          "The new policy may help mitigate the effects of climate change.",
-        translation:
-          "新政策可能有助於減輕氣候變遷的影響。",
-        synonyms: ["alleviate", "lessen", "reduce"],
-        antonyms: ["aggravate", "worsen"]
-      },
-
-      {
-        word: "abandon",
-        phonetic: "/əˈbændən/",
-        meaning: "放棄；遺棄",
-        partOfSpeech: "v. 動詞",
-        example:
-          "They decided to abandon the project.",
-        translation:
-          "他們決定放棄這個計畫。",
-        synonyms: ["give up", "forsake"],
-        antonyms: ["continue", "maintain"]
-      },
-
-      {
-        word: "acquire",
-        phonetic: "/əˈkwaɪər/",
-        meaning: "取得；獲得",
-        partOfSpeech: "v. 動詞",
-        example:
-          "Students acquire knowledge through experience.",
-        translation:
-          "學生透過經驗獲得知識。",
-        synonyms: ["obtain", "gain"],
-        antonyms: ["lose", "forfeit"]
-      },
-
-      {
-        word: "significant",
-        phonetic: "/sɪɡˈnɪfɪkənt/",
-        meaning: "重要的；顯著的",
-        partOfSpeech: "adj. 形容詞",
-        example:
-          "The study found a significant difference.",
-        translation:
-          "這項研究發現了顯著的差異。",
-        synonyms: ["important", "notable"],
-        antonyms: ["insignificant", "minor"]
-      },
+<div
+id="meaning"
+class="meaning"
+>
+緩和；減輕
+</div>
 
-      {
-        word: "facilitate",
-        phonetic: "/fəˈsɪlɪteɪt/",
-        meaning: "促進；使容易",
-        partOfSpeech: "v. 動詞",
-        example:
-          "Technology can facilitate communication.",
-        translation:
-          "科技可以促進溝通。",
-        synonyms: ["assist", "promote"],
-        antonyms: ["hinder", "obstruct"]
-      },
 
-      {
-        word: "phenomenon",
-        phonetic: "/fəˈnɑːmɪnən/",
-        meaning: "現象",
-        partOfSpeech: "n. 名詞",
-        example:
-          "The researchers studied this unusual phenomenon.",
-        translation:
-          "研究人員研究了這個不尋常的現象。",
-        synonyms: ["event", "occurrence"],
-        antonyms: ["nonoccurrence"]
-      },
+<div class="info-title">
+📝 EXAMPLE
+</div>
 
-      {
-        word: "hypothesis",
-        phonetic: "/haɪˈpɑːθəsɪs/",
-        meaning: "假說；假設",
-        partOfSpeech: "n. 名詞",
-        example:
-          "The experiment was designed to test the hypothesis.",
-        translation:
-          "這項實驗是為了驗證這個假說。",
-        synonyms: ["theory", "assumption"],
-        antonyms: ["fact"]
-      },
 
-      {
-        word: "substantial",
-        phonetic: "/səbˈstænʃəl/",
-        meaning: "大量的；實質的",
-        partOfSpeech: "adj. 形容詞",
-        example:
-          "The company made a substantial investment.",
-        translation:
-          "這家公司進行了一筆大量的投資。",
-        synonyms: ["considerable", "significant"],
-        antonyms: ["insignificant", "minor"]
-      },
+<div
+id="example"
+class="example"
+>
+The policy may help mitigate the effects of climate change.
+</div>
 
-      {
-        word: "derive",
-        phonetic: "/dɪˈraɪv/",
-        meaning: "取得；源自",
-        partOfSpeech: "v. 動詞",
-        example:
-          "Many medicines are derived from plants.",
-        translation:
-          "許多藥物源自植物。",
-        synonyms: ["obtain", "originate"],
-        antonyms: ["lose"]
-      },
 
-      {
-        word: "empirical",
-        phonetic: "/ɪmˈpɪrɪkəl/",
-        meaning: "以實驗為依據的；經驗性的",
-        partOfSpeech: "adj. 形容詞",
-        example:
-          "The theory needs more empirical evidence.",
-        translation:
-          "這個理論需要更多實證證據。",
-        synonyms: ["experimental", "observational"],
-        antonyms: ["theoretical"]
-      }
+<div
+id="translation"
+class="translation"
+>
+這項政策可能有助於減輕氣候變遷的影響。
+</div>
 
-    ];
 
+<div class="info-title">
+🔄 同義詞
+</div>
 
-    let currentIndex = 0;
-    let xpEarned = 0;
 
+<div
+id="synonyms"
+class="word-relations"
+>
+</div>
 
-    /* =========================
-       開始冒險
-    ========================= */
 
-    function startQuest() {
+<div class="info-title">
+⚔️ 反義詞
+</div>
 
-      currentIndex = 0;
-      xpEarned = 0;
 
-      document
-        .getElementById("homePage")
-        .classList.add("hidden");
+<div
+id="antonyms"
+class="word-relations"
+>
+</div>
 
-      document
-        .getElementById("completePage")
-        .classList.add("hidden");
 
-      document
-        .getElementById("learningPage")
-        .classList.remove("hidden");
+<div class="rating-title">
+你對這個單字有多熟？
+</div>
 
-      loadWord();
 
-      window.scrollTo(0, 0);
-    }
+<div class="rating-buttons">
 
 
-    /* =========================
-       載入單字
-    ========================= */
+<button
+class="rating-button"
+onclick="rateWord('again')"
+>
 
-    function loadWord() {
+<strong>
+😵 完全不會
+</strong>
 
-      const word = words[currentIndex];
+明天再練
 
-      document.getElementById("word").textContent =
-        word.word;
+</button>
 
-      document.getElementById("phonetic").textContent =
-        word.phonetic;
 
-      document.getElementById("partOfSpeech").textContent =
-        word.partOfSpeech;
+<button
+class="rating-button"
+onclick="rateWord('hard')"
+>
 
-      document.getElementById("meaning").textContent =
-        word.meaning;
+<strong>
+😕 不太熟
+</strong>
 
-      document.getElementById("example").textContent =
-        word.example;
+容易忘記
 
-      document.getElementById("translation").textContent =
-        word.translation;
+</button>
 
 
-      document.getElementById("synonyms").innerHTML =
-        word.synonyms
-          .map(item => `<span class="relation">${item}</span>`)
-          .join("");
+<button
+class="rating-button"
+onclick="rateWord('good')"
+>
 
+<strong>
+🙂 記得
+</strong>
 
-      document.getElementById("antonyms").innerHTML =
-        word.antonyms
-          .map(item => `<span class="relation">${item}</span>`)
-          .join("");
+大概知道
 
+</button>
 
-      document.getElementById("progressText").textContent =
-        `${currentIndex + 1} / ${words.length}`;
 
+<button
+class="rating-button"
+onclick="rateWord('easy')"
+>
 
-      const progress =
-        ((currentIndex + 1) / words.length) * 100;
+<strong>
+😎 很熟
+</strong>
 
-      document.getElementById(
-        "learningProgressFill"
-      ).style.width = `${progress}%`;
+可以直接想到
 
+</button>
 
-      document
-        .getElementById("answerCard")
-        .classList.add("hidden");
 
+</div>
 
-      document
-        .getElementById("showAnswerButton")
-        .classList.remove("hidden");
+</section>
 
 
-      document.getElementById("hint").textContent =
-        "先想想這個單字的意思";
 
+<button
+id="showAnswerButton"
+class="answer-button"
+onclick="showAnswer()"
+>
+👁️ 顯示答案
+</button>
 
-      window.scrollTo(0, 0);
-    }
 
+</main>
 
-    /* =========================
-       顯示答案
-    ========================= */
+</div>
 
-    function showAnswer() {
 
-      document
-        .getElementById("answerCard")
-        .classList.remove("hidden");
 
-      document
-        .getElementById("showAnswerButton")
-        .classList.add("hidden");
+<!-- =========================
+     完成頁
+========================= -->
 
-      document.getElementById("hint").textContent =
-        "記住它，然後選擇你的熟悉程度";
+<div id="completePage" class="hidden">
 
-      window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: "smooth"
+<main class="app complete">
+
+
+<div class="victory-icon">
+🏆
+</div>
+
+
+<div class="victory-title">
+QUEST COMPLETE!
+</div>
+
+
+<div class="victory-subtitle">
+今天的 30 個單字完成了！
+</div>
+
+
+<section class="card result-card">
+
+
+<div class="result-row">
+
+<span>
+📚 完成單字
+</span>
+
+<strong id="completedWords">
+30 / 30
+</strong>
+
+</div>
+
+
+<div class="result-row">
+
+<span>
+⭐ 獲得 XP
+</span>
+
+<strong
+id="finalXP"
+style="color:#e53935"
+>
++0 XP
+</strong>
+
+</div>
+
+
+<div class="result-row">
+
+<span>
+🔥 連續學習
+</span>
+
+<strong>
+8 DAYS
+</strong>
+
+</div>
+
+
+</section>
+
+
+<button
+class="home-button"
+onclick="goHome()"
+>
+🏠 回到首頁
+</button>
+
+
+</main>
+
+</div>
+
+
+
+<script>
+
+
+/* ==================================================
+   30 個單字資料庫
+================================================== */
+
+const words = [
+
+/* =========================
+   TOEFL / Academic 18
+========================= */
+
+{
+word:"mitigate",
+phonetic:"/ˈmɪtɪɡeɪt/",
+meaning:"緩和；減輕",
+partOfSpeech:"v. 動詞",
+category:"🎓 TOEFL / Academic",
+example:"The policy may help mitigate the effects of climate change.",
+translation:"這項政策可能有助於減輕氣候變遷的影響。",
+synonyms:["alleviate","lessen","reduce"],
+antonyms:["aggravate","worsen"]
+},
+
+{
+word:"facilitate",
+phonetic:"/fəˈsɪlɪteɪt/",
+meaning:"促進；使容易",
+partOfSpeech:"v. 動詞",
+category:"🎓 TOEFL / Academic",
+example:"Technology can facilitate communication between people.",
+translation:"科技可以促進人與人之間的溝通。",
+synonyms:["assist","promote"],
+antonyms:["hinder","obstruct"]
+},
+
+{
+word:"substantial",
+phonetic:"/səbˈstænʃəl/",
+meaning:"大量的；實質的",
+partOfSpeech:"adj. 形容詞",
+category:"🎓 TOEFL / Academic",
+example:"The research requires a substantial amount of funding.",
+translation:"這項研究需要大量的資金。",
+synonyms:["considerable","significant"],
+antonyms:["minor","insignificant"]
+},
+
+{
+word:"acquire",
+phonetic:"/əˈkwaɪər/",
+meaning:"取得；獲得",
+partOfSpeech:"v. 動詞",
+category:"🎓 TOEFL / Academic",
+example:"Students acquire knowledge through experience.",
+translation:"學生透過經驗獲得知識。",
+synonyms:["obtain","gain"],
+antonyms:["lose","forfeit"]
+},
+
+{
+word:"derive",
+phonetic:"/dɪˈraɪv/",
+meaning:"取得；源自",
+partOfSpeech:"v. 動詞",
+category:"🎓 TOEFL / Academic",
+example:"Many medicines are derived from plants.",
+translation:"許多藥物源自植物。",
+synonyms:["obtain","originate"],
+antonyms:["lose"]
+},
+
+{
+word:"phenomenon",
+phonetic:"/fəˈnɑːmɪnən/",
+meaning:"現象",
+partOfSpeech:"n. 名詞",
+category:"🎓 TOEFL / Academic",
+example:"The researchers studied this unusual phenomenon.",
+translation:"研究人員研究了這個不尋常的現象。",
+synonyms:["event","occurrence"],
+antonyms:["nonoccurrence"]
+},
+
+{
+word:"hypothesis",
+phonetic:"/haɪˈpɑːθəsɪs/",
+meaning:"假說；假設",
+partOfSpeech:"n. 名詞",
+category:"🎓 TOEFL / Academic",
+example:"The experiment was designed to test the hypothesis.",
+translation:"這項實驗是為了驗證這個假說。",
+synonyms:["theory","assumption"],
+antonyms:["fact"]
+},
+
+{
+word:"empirical",
+phonetic:"/ɪmˈpɪrɪkəl/",
+meaning:"實證的；經驗性的",
+partOfSpeech:"adj. 形容詞",
+category:"🎓 TOEFL / Academic",
+example:"The theory needs more empirical evidence.",
+translation:"這個理論需要更多實證證據。",
+synonyms:["experimental","observational"],
+antonyms:["theoretical"]
+},
+
+{
+word:"consequently",
+phonetic:"/ˈkɑːnsəkwentli/",
+meaning:"因此；結果",
+partOfSpeech:"adv. 副詞",
+category:"🎓 TOEFL / Academic",
+example:"The weather was poor; consequently, the flight was delayed.",
+translation:"天氣很差，因此航班延誤了。",
+synonyms:["therefore","thus"],
+antonyms:["nevertheless"]
+},
+
+{
+word:"demonstrate",
+phonetic:"/ˈdemənstreɪt/",
+meaning:"證明；展示",
+partOfSpeech:"v. 動詞",
+category:"🎓 TOEFL / Academic",
+example:"The study demonstrates the importance of regular exercise.",
+translation:"這項研究證明了規律運動的重要性。",
+synonyms:["show","illustrate"],
+antonyms:["conceal","hide"]
+},
+
+{
+word:"comprehensive",
+phonetic:"/ˌkɑːmprɪˈhensɪv/",
+meaning:"全面的；完整的",
+partOfSpeech:"adj. 形容詞",
+category:"🎓 TOEFL / Academic",
+example:"The report provides a comprehensive analysis.",
+translation:"這份報告提供了全面的分析。",
+synonyms:["complete","thorough"],
+antonyms:["limited","incomplete"]
+},
+
+{
+word:"predominant",
+phonetic:"/prɪˈdɑːmɪnənt/",
+meaning:"主要的；占優勢的",
+partOfSpeech:"adj. 形容詞",
+category:"🎓 TOEFL / Academic",
+example:"English is the predominant language in the field.",
+translation:"英文是這個領域的主要語言。",
+synonyms:["dominant","leading"],
+antonyms:["minor","secondary"]
+},
+
+{
+word:"inevitable",
+phonetic:"/ɪnˈevɪtəbl/",
+meaning:"不可避免的",
+partOfSpeech:"adj. 形容詞",
+category:"🎓 TOEFL / Academic",
+example:"Some changes are inevitable.",
+translation:"有些改變是不可避免的。",
+synonyms:["unavoidable","certain"],
+antonyms:["avoidable","uncertain"]
+},
+
+{
+word:"controversial",
+phonetic:"/ˌkɑːntrəˈvɜːrʃəl/",
+meaning:"有爭議的",
+partOfSpeech:"adj. 形容詞",
+category:"🎓 TOEFL / Academic",
+example:"The issue remains highly controversial.",
+translation:"這個議題仍然具有高度爭議性。",
+synonyms:["debatable","disputed"],
+antonyms:["uncontroversial","accepted"]
+},
+
+{
+word:"crucial",
+phonetic:"/ˈkruːʃəl/",
+meaning:"至關重要的",
+partOfSpeech:"adj. 形容詞",
+category:"🎓 TOEFL / Academic",
+example:"Education plays a crucial role in society.",
+translation:"教育在社會中扮演至關重要的角色。",
+synonyms:["essential","vital"],
+antonyms:["unimportant","minor"]
+},
+
+{
+word:"diminish",
+phonetic:"/dɪˈmɪnɪʃ/",
+meaning:"減少；降低",
+partOfSpeech:"v. 動詞",
+category:"🎓 TOEFL / Academic",
+example:"The medicine helped diminish the pain.",
+translation:"這種藥有助於減輕疼痛。",
+synonyms:["decrease","reduce"],
+antonyms:["increase","enhance"]
+},
+
+{
+word:"enhance",
+phonetic:"/ɪnˈhæns/",
+meaning:"增強；提升",
+partOfSpeech:"v. 動詞",
+category:"🎓 TOEFL / Academic",
+example:"Exercise can enhance your physical health.",
+translation:"運動可以提升你的身體健康。",
+synonyms:["improve","strengthen"],
+antonyms:["weaken","reduce"]
+},
+
+{
+word:"plausible",
+phonetic:"/ˈplɔːzəbl/",
+meaning:"看似合理的；可信的",
+partOfSpeech:"adj. 形容詞",
+category:"🎓 TOEFL / Academic",
+example:"The researcher proposed a plausible explanation.",
+translation:"研究人員提出了一個看似合理的解釋。",
+synonyms:["reasonable","credible"],
+antonyms:["implausible","unbelievable"]
+},
+
+
+/* =========================
+   工作英文 6
+========================= */
+
+{
+word:"deadline",
+phonetic:"/ˈdedlaɪn/",
+meaning:"截止期限",
+partOfSpeech:"n. 名詞",
+category:"💼 工作英文",
+example:"We need to finish the report before the deadline.",
+translation:"我們需要在截止期限前完成報告。",
+synonyms:["due date","cutoff"],
+antonyms:["extension"]
+},
+
+{
+word:"negotiate",
+phonetic:"/nɪˈɡoʊʃieɪt/",
+meaning:"談判；協商",
+partOfSpeech:"v. 動詞",
+category:"💼 工作英文",
+example:"We need to negotiate a better contract.",
+translation:"我們需要協商一份更好的合約。",
+synonyms:["bargain","discuss"],
+antonyms:["refuse","reject"]
+},
+
+{
+word:"collaborate",
+phonetic:"/kəˈlæbəreɪt/",
+meaning:"合作",
+partOfSpeech:"v. 動詞",
+category:"💼 工作英文",
+example:"Our teams collaborate on several projects.",
+translation:"我們的團隊在幾個專案上合作。",
+synonyms:["cooperate","work together"],
+antonyms:["compete","oppose"]
+},
+
+{
+word:"prioritize",
+phonetic:"/praɪˈɔːrətaɪz/",
+meaning:"排定優先順序",
+partOfSpeech:"v. 動詞",
+category:"💼 工作英文",
+example:"We need to prioritize the most important tasks.",
+translation:"我們需要把最重要的工作排在優先位置。",
+synonyms:["rank","organize"],
+antonyms:["neglect","ignore"]
+},
+
+{
+word:"efficient",
+phonetic:"/ɪˈfɪʃənt/",
+meaning:"有效率的",
+partOfSpeech:"adj. 形容詞",
+category:"💼 工作英文",
+example:"She is very efficient at managing projects.",
+translation:"她非常擅長有效率地管理專案。",
+synonyms:["productive","effective"],
+antonyms:["inefficient","wasteful"]
+},
+
+{
+word:"feedback",
+phonetic:"/ˈfiːdbæk/",
+meaning:"回饋；意見",
+partOfSpeech:"n. 名詞",
+category:"💼 工作英文",
+example:"Thank you for your valuable feedback.",
+translation:"謝謝你寶貴的回饋。",
+synonyms:["response","comment"],
+antonyms:["silence"]
+},
+
+
+/* =========================
+   日常生活 4
+========================= */
+
+{
+word:"laundry",
+phonetic:"/ˈlɔːndri/",
+meaning:"洗衣；待洗衣物",
+partOfSpeech:"n. 名詞",
+category:"🏠 日常生活",
+example:"I need to do the laundry tonight.",
+translation:"我今晚需要洗衣服。",
+synonyms:["washing","clothes"],
+antonyms:[]
+},
+
+{
+word:"grocery",
+phonetic:"/ˈɡroʊsəri/",
+meaning:"食品雜貨",
+partOfSpeech:"n. 名詞",
+category:"🏠 日常生活",
+example:"I need to buy some groceries after work.",
+translation:"我下班後需要買一些食品雜貨。",
+synonyms:["food","provisions"],
+antonyms:[]
+},
+
+{
+word:"commute",
+phonetic:"/kəˈmjuːt/",
+meaning:"通勤",
+partOfSpeech:"v./n. 動詞／名詞",
+category:"🏠 日常生活",
+example:"I commute to work by train.",
+translation:"我搭火車通勤上班。",
+synonyms:["travel","journey"],
+antonyms:[]
+},
+
+{
+word:"appointment",
+phonetic:"/əˈpɔɪntmənt/",
+meaning:"預約；約定",
+partOfSpeech:"n. 名詞",
+category:"🏠 日常生活",
+example:"I have a doctor's appointment tomorrow.",
+translation:"我明天有醫生預約。",
+synonyms:["booking","arrangement"],
+antonyms:["cancellation"]
+},
+
+
+/* =========================
+   實用口語 2
+========================= */
+
+{
+word:"figure out",
+phonetic:"/ˈfɪɡjər aʊt/",
+meaning:"弄懂；想辦法解決",
+partOfSpeech:"phr. 動詞片語",
+category:"💬 實用口語",
+example:"I'll figure out how to solve the problem.",
+translation:"我會想辦法解決這個問題。",
+synonyms:["understand","solve"],
+antonyms:["misunderstand","confuse"]
+},
+
+{
+word:"run out of",
+phonetic:"/rʌn aʊt əv/",
+meaning:"用完；耗盡",
+partOfSpeech:"phr. 動詞片語",
+category:"💬 實用口語",
+example:"We have run out of coffee.",
+translation:"我們的咖啡喝完了。",
+synonyms:["use up","exhaust"],
+antonyms:["restock","replenish"]
+}
+
+];
+
+
+/* ==================================================
+   遊戲狀態
+================================================== */
+
+let currentIndex = 0;
+
+let xpEarned = 0;
+
+
+/* ==================================================
+   開始冒險
+================================================== */
+
+function startQuest() {
+
+  currentIndex = 0;
+
+  xpEarned = 0;
+
+  document
+    .getElementById("homePage")
+    .classList.add("hidden");
+
+  document
+    .getElementById("completePage")
+    .classList.add("hidden");
+
+  document
+    .getElementById("learningPage")
+    .classList.remove("hidden");
+
+  loadWord();
+
+  window.scrollTo(0,0);
+}
+
+
+/* ==================================================
+   載入單字
+================================================== */
+
+function loadWord() {
+
+  const word = words[currentIndex];
+
+
+  document.getElementById("wordTag")
+    .textContent = word.category;
+
+
+  document.getElementById("word")
+    .textContent = word.word;
+
+
+  document.getElementById("phonetic")
+    .textContent = word.phonetic;
+
+
+  document.getElementById("partOfSpeech")
+    .textContent = word.partOfSpeech;
+
+
+  document.getElementById("meaning")
+    .textContent = word.meaning;
+
+
+  document.getElementById("example")
+    .textContent = word.example;
+
+
+  document.getElementById("translation")
+    .textContent = word.translation;
+
+
+  document.getElementById("synonyms")
+    .innerHTML =
+      word.synonyms.length
+      ? word.synonyms
+          .map(
+            item =>
+            `<span class="relation">${item}</span>`
+          )
+          .join("")
+      : `<span class="relation">—</span>`;
+
+
+  document.getElementById("antonyms")
+    .innerHTML =
+      word.antonyms.length
+      ? word.antonyms
+          .map(
+            item =>
+            `<span class="relation">${item}</span>`
+          )
+          .join("")
+      : `<span class="relation">—</span>`;
+
+
+  document.getElementById("progressText")
+    .textContent =
+      `${currentIndex + 1} / ${words.length}`;
+
+
+  const progress =
+    ((currentIndex + 1) / words.length) * 100;
+
+
+  document.getElementById(
+    "learningProgressFill"
+  ).style.width =
+    `${progress}%`;
+
+
+  document
+    .getElementById("answerCard")
+    .classList.add("hidden");
+
+
+  document
+    .getElementById("showAnswerButton")
+    .classList.remove("hidden");
+
+
+  document.getElementById("hint")
+    .textContent =
+      "先想想這個單字的意思";
+
+
+  window.scrollTo(0,0);
+}
+
+
+/* ==================================================
+   顯示答案
+================================================== */
+
+function showAnswer() {
+
+  document
+    .getElementById("answerCard")
+    .classList.remove("hidden");
+
+
+  document
+    .getElementById("showAnswerButton")
+    .classList.add("hidden");
+
+
+  document.getElementById("hint")
+    .textContent =
+      "記住它，然後選擇你的熟悉程度";
+
+
+  setTimeout(() => {
+
+    document
+      .getElementById("answerCard")
+      .scrollIntoView({
+        behavior:"smooth",
+        block:"start"
       });
-    }
+
+  },100);
+
+}
 
 
-    /* =========================
-       熟悉度
-    ========================= */
+/* ==================================================
+   熟悉程度
+================================================== */
 
-    function rateWord(level) {
-
-      if (level === "again") {
-        xpEarned += 3;
-      }
-
-      if (level === "hard") {
-        xpEarned += 5;
-      }
-
-      if (level === "good") {
-        xpEarned += 10;
-      }
-
-      if (level === "easy") {
-        xpEarned += 15;
-      }
+function rateWord(level) {
 
 
-      currentIndex++;
+  if(level === "again") {
+
+    xpEarned += 3;
+
+  }
 
 
-      if (currentIndex >= words.length) {
+  if(level === "hard") {
 
-        showComplete();
+    xpEarned += 5;
 
-      } else {
-
-        loadWord();
-
-      }
-
-    }
+  }
 
 
-    /* =========================
-       完成
-    ========================= */
+  if(level === "good") {
 
-    function showComplete() {
+    xpEarned += 10;
 
-      document
-        .getElementById("learningPage")
-        .classList.add("hidden");
-
-      document
-        .getElementById("completePage")
-        .classList.remove("hidden");
-
-      document.getElementById(
-        "completedWords"
-      ).textContent =
-        `${words.length} / ${words.length}`;
-
-      window.scrollTo(0, 0);
-
-    }
+  }
 
 
-    /* =========================
-       回首頁
-    ========================= */
+  if(level === "easy") {
 
-    function goHome() {
+    xpEarned += 15;
 
-      document
-        .getElementById("learningPage")
-        .classList.add("hidden");
-
-      document
-        .getElementById("completePage")
-        .classList.add("hidden");
-
-      document
-        .getElementById("homePage")
-        .classList.remove("hidden");
-
-      window.scrollTo(0, 0);
-
-    }
+  }
 
 
-    /* =========================
-       發音
-    ========================= */
+  currentIndex++;
 
-    function speakWord() {
 
-      const word =
-        words[currentIndex].word;
+  if(currentIndex >= words.length) {
 
-      if ("speechSynthesis" in window) {
+    showComplete();
 
-        window.speechSynthesis.cancel();
+  } else {
 
-        const utterance =
-          new SpeechSynthesisUtterance(word);
+    loadWord();
 
-        utterance.lang = "en-US";
-        utterance.rate = 0.85;
+  }
 
-        window.speechSynthesis.speak(
-          utterance
-        );
+}
 
-      } else {
 
-        alert("你的瀏覽器目前不支援語音播放。");
+/* ==================================================
+   完成
+================================================== */
 
-      }
+function showComplete() {
 
-    }
+  document
+    .getElementById("learningPage")
+    .classList.add("hidden");
 
-  </script>
+
+  document
+    .getElementById("completePage")
+    .classList.remove("hidden");
+
+
+  document.getElementById("finalXP")
+    .textContent =
+      `+${xpEarned} XP`;
+
+
+  document.getElementById("completedWords")
+    .textContent =
+      `${words.length} / ${words.length}`;
+
+
+  window.scrollTo(0,0);
+
+}
+
+
+/* ==================================================
+   回首頁
+================================================== */
+
+function goHome() {
+
+  document
+    .getElementById("learningPage")
+    .classList.add("hidden");
+
+
+  document
+    .getElementById("completePage")
+    .classList.add("hidden");
+
+
+  document
+    .getElementById("homePage")
+    .classList.remove("hidden");
+
+
+  window.scrollTo(0,0);
+
+}
+
+
+/* ==================================================
+   英文發音
+================================================== */
+
+function speakWord() {
+
+  const word =
+    words[currentIndex].word;
+
+
+  if(!("speechSynthesis" in window)) {
+
+    alert(
+      "你的瀏覽器目前不支援英文發音功能。"
+    );
+
+    return;
+  }
+
+
+  window.speechSynthesis.cancel();
+
+
+  const utterance =
+    new SpeechSynthesisUtterance(word);
+
+
+  utterance.lang = "en-US";
+
+  utterance.rate = 0.85;
+
+  utterance.pitch = 1;
+
+
+  window.speechSynthesis.speak(
+    utterance
+  );
+
+}
+
+</script>
 
 </body>
 </html>
